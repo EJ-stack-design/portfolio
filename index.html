@@ -4,24 +4,39 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EJ Godpray Doquila | Computer Engineering Student & Developer</title>
 
     <meta name="description"
-        content="Personal developer portfolio of EJ Godpray Doquila, featuring Smart Transit and Computer Engineering projects.">
+        content="Explore the portfolio of EJ Godpray Doquila, a Computer Engineering student and developer showcasing Smart Transit, software development, mobile applications, and embedded systems.">
 
     <meta name="author" content="EJ Godpray Doquila">
 
-    <title>EJ Godpray Doquila | Developer Portfolio</title>
+    <meta name="keywords"
+        content="EJ Godpray Doquila, Computer Engineering, Flutter Developer, Web Development, Smart Transit, ESP32">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1120">
+
+    <meta property="og:title" content="EJ Godpray Doquila | Developer Portfolio">
+    <meta property="og:description"
+        content="Explore my development projects, technical skills, and Smart Transit system.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ej-stack-design.github.io/portfolio/">
+
+    <link rel="canonical" href="https://ej-stack-design.github.io/portfolio/">
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
+    
     <!-- ================= NAVIGATION ================= -->
 
     <header>
-        <nav class="navbar">
+        <nav class="navbar" aria-label="Main navigation">
 
             <a href="#home" class="logo">EJ<span>.</span></a>
 
@@ -33,7 +48,12 @@
                 <li><a href="#contact">Contact</a></li>
             </ul>
 
-            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">
+            <button
+                class="menu-btn"
+                id="menuBtn"
+                aria-label="Toggle navigation"
+                aria-controls="navLinks"
+                aria-expanded="false">
                 &#9776;
             </button>
 
@@ -41,7 +61,7 @@
     </header>
 
 
-    <main>
+    <main id="main-content">
 
         <!-- ================= HOME SECTION ================= -->
 
@@ -95,7 +115,9 @@
 
                 <img
                     src="assets/profile.jpg"
-                    alt="Profile photo of EJ Godpray Doquila">
+                    alt="Profile photo of EJ Godpray Doquila"
+                    fetchpriority="high"
+                    decoding="async">
 
             </div>
 
@@ -256,8 +278,10 @@
 
                     <img
                         src="assets/smart-transit/cover.jpg"
-                        alt="Smart Transit project cover">
-
+                        alt="Smart Transit project cover"
+                        loading="lazy"
+                        decoding="async">
+                        
                 </div>
 
 
@@ -574,7 +598,9 @@
 
                     <img
                         src="assets/smart-transit/passenger-home.jpg"
-                        alt="Smart Transit passenger home screen">
+                        alt="Smart Transit passenger home screen"
+                        loading="lazy"
+                        decoding="async">
 
                     <div class="gallery-caption">
 
@@ -596,7 +622,9 @@
 
                     <img
                         src="assets/smart-transit/vehicle-tracking.jpg"
-                        alt="Smart Transit vehicle tracking screen">
+                        alt="Smart Transit vehicle tracking screen"
+                        loading="lazy"
+                        decoding="async">
 
                     <div class="gallery-caption">
 
@@ -618,7 +646,9 @@
 
                     <img
                         src="assets/smart-transit/eta-screen.jpg"
-                        alt="Smart Transit estimated arrival time screen">
+                        alt="Smart Transit estimated arrival time screen"
+                        loading="lazy"
+                        decoding="async">
 
                     <div class="gallery-caption">
 
@@ -640,7 +670,9 @@
 
                     <img
                         src="assets/smart-transit/operator-dashboard.jpg"
-                        alt="Smart Transit operator dashboard">
+                        alt="Smart Transit operator dashboard"
+                        loading="lazy"
+                        decoding="async">
 
                     <div class="gallery-caption">
 
@@ -662,7 +694,9 @@
 
                     <img
                         src="assets/smart-transit/hardware.jpg"
-                        alt="Smart Transit hardware implementation">
+                        alt="Smart Transit hardware implementation"
+                        loading="lazy"
+                        decoding="async">
 
                     <div class="gallery-caption">
 
@@ -761,7 +795,9 @@
         </button>
 
         <div class="modal-content">
-            <img id="modalImage" src="" alt="Expanded project screenshot">
+            <img id="modalImage" src="" alt="Expanded project screenshot"
+            loading="lazy"
+            decoding="async">
             <p id="modalCaption"></p>
         </div>
 
@@ -774,7 +810,7 @@
 
     <!-- ================= JAVASCRIPT ================= -->
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 
 </body>
 
