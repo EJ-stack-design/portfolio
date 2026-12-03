@@ -966,3 +966,75 @@ html,
 body {
     overflow-x: clip;
 }
+
+
+/* ========================================
+   SMOOTH SCROLLING
+======================================== */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* Respect visitors who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ========================================
+   SCROLL REVEAL ANIMATIONS
+======================================== */
+
+.reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+html.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+html.js-reveal .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered card animations */
+
+.skill-card,
+.detail-card,
+.gallery-item {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.skill-card:hover,
+.detail-card:hover,
+.gallery-item:hover {
+    transform: translateY(-6px);
+}
+
+/* Accessibility: disable animation when requested */
+
+@media (prefers-reduced-motion: reduce) {
+    html.js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .skill-card,
+    .detail-card,
+    .gallery-item {
+        transition: none;
+    }
+}

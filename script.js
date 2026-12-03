@@ -165,3 +165,57 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+
+
+// ========================================
+// SCROLL REVEAL ANIMATIONS
+// ========================================
+
+const revealElements = document.querySelectorAll(
+    "#about, #skills, #projects, #contact, " +
+    ".featured-project, .skill-card, .detail-card, .gallery-item"
+);
+
+// Enable reveal styling only when JavaScript is available
+document.documentElement.classList.add("js-reveal");
+
+if ("IntersectionObserver" in window) {
+
+    const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    revealElements.forEach(element => {
+
+        element.classList.add("reveal");
+
+        revealObserver.observe(element);
+
+    });
+
+} else {
+
+    // Fallback for browsers without IntersectionObserver
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+
+}
