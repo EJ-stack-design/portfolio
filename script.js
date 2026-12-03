@@ -1,16 +1,149 @@
 
+// ========================================
+// MOBILE NAVIGATION
+// ========================================
+
 const menuBtn = document.getElementById("menuBtn");
 const navLinks = document.getElementById("navLinks");
 
-menuBtn.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
-});
+if (menuBtn && navLinks) {
+    menuBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+}
 
 document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
+        navLinks?.classList.remove("active");
     });
 });
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+
+// ========================================
+// AUTOMATIC FOOTER YEAR
+// ========================================
+
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+
+// ========================================
+// SMART TRANSIT IMAGE GALLERY
+// ========================================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const imageModal = document.getElementById("imageModal");
+    const modalImage = document.getElementById("modalImage");
+    const modalCaption = document.getElementById("modalCaption");
+    const modalClose = document.getElementById("modalClose");
+    const modalPrev = document.getElementById("modalPrev");
+    const modalNext = document.getElementById("modalNext");
+
+    const galleryImages = Array.from(
+        document.querySelectorAll(".gallery-item img")
+    );
+
+    if (
+        !imageModal ||
+        !modalImage ||
+        !modalCaption ||
+        !modalClose ||
+        !modalPrev ||
+        !modalNext ||
+        galleryImages.length === 0
+    ) {
+        return;
+    }
+
+    let currentIndex = 0;
+
+    // Display selected image
+    function showImage(index) {
+
+        currentIndex =
+            (index + galleryImages.length) % galleryImages.length;
+
+        const selectedImage = galleryImages[currentIndex];
+
+        modalImage.src = selectedImage.src;
+        modalImage.alt = selectedImage.alt;
+
+        const caption = selectedImage
+            .closest(".gallery-item")
+            ?.querySelector("h4");
+
+        modalCaption.textContent = caption
+            ? caption.textContent
+            : selectedImage.alt;
+    }
+
+    // Open image modal
+    function openImage(index) {
+        showImage(index);
+        imageModal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    }
+
+    // Close image modal
+    function closeImageModal() {
+        imageModal.classList.remove("active");
+        modalImage.src = "";
+        document.body.style.overflow = "";
+    }
+
+    // Previous image
+    function previousImage() {
+        showImage(currentIndex - 1);
+    }
+
+    // Next image
+    function nextImage() {
+        showImage(currentIndex + 1);
+    }
+
+    // Click gallery images
+    galleryImages.forEach((image, index) => {
+        image.addEventListener("click", () => {
+            openImage(index);
+        });
+    });
+
+    // Navigation buttons
+    modalPrev.addEventListener("click", previousImage);
+    modalNext.addEventListener("click", nextImage);
+
+    // Close button
+    modalClose.addEventListener("click", closeImageModal);
+
+    // Close by clicking background
+    imageModal.addEventListener("click", event => {
+        if (event.target === imageModal) {
+            closeImageModal();
+        }
+    });
+
+    // Keyboard controls
+    document.addEventListener("keydown", event => {
+
+        if (!imageModal.classList.contains("active")) {
+            return;
+        }
+
+        if (event.key === "Escape") {
+            closeImageModal();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousImage();
+        }
+
+        if (event.key === "ArrowRight") {
+            nextImage();
+        }
+    });
+
+});
