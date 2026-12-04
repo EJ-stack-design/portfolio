@@ -172,8 +172,9 @@ document.addEventListener("DOMContentLoaded", () => {
 // ========================================
 
 const revealElements = document.querySelectorAll(
-    "#about, #skills, #projects, #contact, " +
-    ".featured-project, .skill-card, .detail-card, .gallery-item"
+    "#about, #skills, #contact, " +
+    ".featured-project, .skill-category, " +
+    ".case-study-section, .detail-card, .gallery-item"
 );
 
 // Enable reveal styling only when JavaScript is available
