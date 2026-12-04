@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#0b1120">
+
+    <meta name="robots" content="noindex, follow">
+
+    <title>404 | Page Not Found - EJ Doquila</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .error-content {
+            max-width: 600px;
+        }
+
+        .error-code {
+            font-size: clamp(6rem, 20vw, 11rem);
+            font-weight: 800;
+            line-height: 1;
+            color: var(--accent);
+            margin-bottom: 20px;
+            letter-spacing: -8px;
+        }
+
+        .error-content h1 {
+            color: var(--text);
+            font-size: clamp(1.7rem, 5vw, 2.5rem);
+            margin-bottom: 15px;
+        }
+
+        .error-content p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .error-home {
+            display: inline-block;
+            padding: 13px 25px;
+            color: #0b1120;
+            background: var(--accent);
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.25s ease;
+        }
+
+        .error-home:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .error-home {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="error-page">
+
+        <div class="error-content">
+
+            <div class="error-code">404</div>
+
+            <h1>Page Not Found</h1>
+
+            <p>
+                The page you're looking for doesn't exist
+                or may have been moved. Let's get you back
+                to the portfolio.
+            </p>
+
+            <a href="/portfolio/" class="error-home">
+                Back to Homepage →
+            </a>
+
+        </div>
+
+    </main>
+
+</body>
+
+</html>
