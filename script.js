@@ -8,28 +8,55 @@ const navLinks = document.getElementById("navLinks");
 
 if (menuBtn && navLinks) {
 
-    menuBtn.addEventListener("click", () => {
+    // Function to open or close the navigation menu
+    function setMenuState(isOpen) {
 
-        const isOpen = navLinks.classList.toggle("active");
+        navLinks.classList.toggle("active", isOpen);
 
-        menuBtn.setAttribute("aria-expanded", isOpen);
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+
+        menuBtn.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
 
         menuBtn.innerHTML = isOpen ? "&times;" : "&#9776;";
+    }
+
+    // Toggle menu when the button is clicked
+    menuBtn.addEventListener("click", () => {
+
+        const isOpen = menuBtn.getAttribute("aria-expanded") === "true";
+
+        setMenuState(!isOpen);
 
     });
 
-    // Close menu after clicking a navigation link
-    document.querySelectorAll(".nav-links a").forEach(link => {
+    // Close menu after selecting a navigation link
+    navLinks.querySelectorAll("a").forEach(link => {
 
         link.addEventListener("click", () => {
-
-            navLinks.classList.remove("active");
-
-            menuBtn.setAttribute("aria-expanded", "false");
-
-            menuBtn.innerHTML = "&#9776;";
-
+            setMenuState(false);
         });
+
+    });
+
+    // Close menu when Escape is pressed
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape") {
+
+            if (navLinks.classList.contains("active")) {
+
+                event.preventDefault();
+
+                setMenuState(false);
+
+                menuBtn.focus();
+
+            }
+
+        }
 
     });
 

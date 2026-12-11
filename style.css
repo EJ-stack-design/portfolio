@@ -2187,3 +2187,29 @@ html.js-reveal .reveal.visible {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
 }
+
+
+/* ACCESSIBILITY: KEYBOARD FOCUS */
+
+:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
+
+/* Keep mouse interactions visually unchanged */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
