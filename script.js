@@ -247,3 +247,31 @@ if ("IntersectionObserver" in window) {
     });
 
 }
+
+const sections = document.querySelectorAll("section[id]");
+const navigationLinks = document.querySelectorAll(".nav-links a");
+
+const sectionObserver = new IntersectionObserver(
+    (entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                navigationLinks.forEach((link) => {
+                    link.classList.remove("active");
+                    link.removeAttribute("aria-current");
+
+                    if (link.getAttribute("href") === `#${entry.target.id}`) {
+                        link.classList.add("active");
+                        link.setAttribute("aria-current", "page");
+                    }
+                });
+            }
+        });
+    },
+    {
+        rootMargin: "-30% 0px -60% 0px"
+    }
+);
+
+sections.forEach((section) => {
+    sectionObserver.observe(section);
+});

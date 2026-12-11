@@ -911,6 +911,12 @@ header {
     align-items: center;
 }
 
+/* Active navigation link */
+.nav-links a.active {
+    color: var(--accent);
+    font-weight: 600;
+}
+
 .menu-btn {
     display: none;
 }
