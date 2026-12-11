@@ -2165,3 +2165,25 @@ html.js-reveal .reveal.visible {
         transition: none;
     }
 }
+
+
+/* RESUME DOWNLOAD BUTTON */
+
+.resume-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #0b1120;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.resume-download:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
+}
